@@ -8,6 +8,20 @@
         WindowState="Maximized"
         ResizeMode="NoResize"
         Title="AdminWindow" MinWidth="1000" MinHeight="600">
+    <Window.Resources>
+        <Style x:Key="dataGridek" TargetType="DataGridCell">
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="15,0,0,0"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#3B2A5C"/>
+                </Trigger>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="#7C3AED"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
     <Grid>
         <Grid.Background>
             <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
@@ -32,14 +46,14 @@
                 <TextBlock Grid.Column="0" Text="BandHub Admin" FontSize="26" FontWeight="Bold" FontFamily="Segoe UI Black" 
                        Foreground="White" VerticalAlignment="Center"/>
 
-                <Button Grid.Column="1" Content="Kijelentkezés" Width="130" Height="35" Background="MediumPurple" Foreground="White"
-            FontWeight="Bold" Click="logout_Click" Margin="0,0,10,0"/>
+                <Button Grid.Column="1" Content="Kijelentkezés" Width="130" Height="35" Background="#FF2D0953" Foreground="White"
+            FontWeight="Bold" Click="logout_Click" Margin="0,0,10,0" BorderThickness="0"/>
             </Grid>
             <Border Grid.Row="1"
         Width="350"
         HorizontalAlignment="Left"
         CornerRadius="8"
-        BorderBrush="MediumPurple"
+        BorderBrush="#FF2D0953"
         BorderThickness="2"
         Margin="0,0,0,10">
 
@@ -63,12 +77,30 @@
                 <TextBlock Grid.Row="0" Grid.Column="1" Text="Felhasználók" FontSize="20" FontWeight="Bold" Foreground="White" 
             HorizontalAlignment="Center" Margin="0,0,0,10"/>
 
-                <DataGrid x:Name="dgBandak" Grid.Row="1" Grid.Column="0" Margin="10,0,10,0" AutoGenerateColumns="True" ColumnWidth="*"/>
-                <DataGrid x:Name="dgFelhasznalok" Grid.Row="1" Grid.Column="1" Margin="10,0,10,0" AutoGenerateColumns="False" ColumnWidth="*">
-                    <DataGrid.Columns>
-                        <DataGridTextColumn Binding="{Binding Username}" IsReadOnly="True"/>
-                    </DataGrid.Columns>
-                </DataGrid>
+                <Border Grid.Row="1" Grid.Column="0" Margin="10,0,10,0" CornerRadius="12"
+                BorderBrush="#FF2D0953" BorderThickness="2" 
+                Background="#181820" Padding="6">
+
+                    <DataGrid x:Name="dgBandak" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="None" Background="Transparent" BorderThickness="0"
+                    RowBackground="#22222E" AlternatingRowBackground="#282836" Foreground="White" FontSize="18" RowHeight="42" 
+                    SelectionMode="Single" CellStyle="{StaticResource dataGridek}">
+                    </DataGrid>
+                    
+                </Border>
+
+                <Border Grid.Row="1" Grid.Column="1" Margin="10,0,10,0" CornerRadius="12"
+                BorderBrush="#FF2D0953" BorderThickness="2" 
+                Background="#181820" Padding="6">
+                    
+                    <DataGrid x:Name="dgFelhasznalok" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="None" Background="Transparent" BorderThickness="0"
+                    RowBackground="#22222E" AlternatingRowBackground="#282836" Foreground="White" FontSize="18" RowHeight="42"
+                    SelectionMode="Single" CellStyle="{StaticResource dataGridek}" SelectionChanged="dgFelhasznalok_SelectionChanged">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Binding="{Binding Username}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    
+                </Border>
             </Grid>
         </Grid>
     </Grid>

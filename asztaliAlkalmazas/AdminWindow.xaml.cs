@@ -42,5 +42,16 @@ namespace asztaliAlkalmazas
             login.Show();
             this.Close();
         }
+        private void dgFelhasznalok_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            User selectedUser = dgFelhasznalok.SelectedItem as User;
+
+            if (selectedUser == null) return;
+
+            AdatokWindow datawindow = new AdatokWindow(selectedUser.Username, selectedUser.Email);
+            datawindow.ShowDialog();
+
+            dgFelhasznalok.SelectedItem = null;
+        }
     }
 }
