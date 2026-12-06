@@ -20,6 +20,20 @@ namespace asztaliAlkalmazas
         public AdminWindow()
         {
             InitializeComponent();
+            loadData();
+            
+        }
+        private void loadData()
+        {
+            try
+            {  
+                dgFelhasznalok.ItemsSource = adatBazis.LoadUsers();
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Hiba az adatok beröltésekor:" + ex.Message);
+            }
         }
 
         private void logout_Click(object sender, RoutedEventArgs e)
@@ -27,6 +41,17 @@ namespace asztaliAlkalmazas
             MainWindow login = new MainWindow();
             login.Show();
             this.Close();
+        }
+        private void dgFelhasznalok_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            User selectedUser = dgFelhasznalok.SelectedItem as User;
+
+            if (selectedUser == null) return;
+
+            AdatokWindow datawindow = new AdatokWindow(selectedUser.Username, selectedUser.Email);
+            datawindow.ShowDialog();
+
+            dgFelhasznalok.SelectedItem = null;
         }
     }
 }

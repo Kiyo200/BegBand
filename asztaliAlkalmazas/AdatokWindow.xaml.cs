@@ -17,9 +17,13 @@ namespace asztaliAlkalmazas
     /// </summary>
     public partial class AdatokWindow : Window
     {
-        public AdatokWindow()
+        public AdatokWindow(string username, string email)
         {
             InitializeComponent();
+
+            profilName.Text = username;
+            firstLetter.Text = username.Substring(0, 1).ToUpper();
+            emailName.Text += email;
         }
     }
 }
