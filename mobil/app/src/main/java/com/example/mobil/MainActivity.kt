@@ -11,6 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
+import com.example.mobil.GUI.PosztView
 import com.example.mobil.ui.theme.MobilTheme
 
 class MainActivity : ComponentActivity() {
@@ -18,7 +19,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-
+            MobilTheme() { }
         }
     }
 }
@@ -46,5 +47,5 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun FoOldal(){
-
+    PosztView()
 }
